@@ -173,13 +173,14 @@ jobs:
         working-directory: ${{ matrix.example }}
         run: ${{ matrix.start }} > ../api.log 2>&1 &
 
-      - name: Wait for the API
+      - name: Wait for the mock tenant and the API
         run: |
           for i in $(seq 1 90); do
-            curl -sf http://127.0.0.1:8000/api/public > /dev/null && exit 0
+            curl -sf http://127.0.0.1:4010/.well-known/jwks.json > /dev/null &&
+              curl -sf http://127.0.0.1:8000/api/public > /dev/null && exit 0
             sleep 2
           done
-          echo "the API did not start"; cat api.log; exit 1
+          echo "the mock tenant or the API did not start"; cat mock-issuer.log api.log; exit 1
 
       - name: Run the access-token checks
         run: node scripts/check-api.mjs http://127.0.0.1:8000
