@@ -167,7 +167,7 @@ jobs:
         run: ${{ matrix.setup }}
 
       - name: Start the mock tenant
-        run: node scripts/mock-issuer.mjs > mock-issuer.log 2>&1 &
+        run: PORT=4010 node scripts/mock-issuer.mjs > mock-issuer.log 2>&1 &
 
       - name: Start the API
         working-directory: ${{ matrix.example }}
