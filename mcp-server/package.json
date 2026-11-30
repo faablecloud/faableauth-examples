@@ -1,0 +1,27 @@
+{
+  "name": "faable-auth-mcp-server-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A remote MCP server (Streamable HTTP) protected by Faable Auth with OAuth 2.1",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file-if-exists=.env dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "jose": "^6.2.19",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^24.19.4",
+    "typescript": "^7.0.2"
+  }
+}

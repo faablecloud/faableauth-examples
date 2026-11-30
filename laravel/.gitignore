@@ -1,0 +1,12 @@
+/vendor
+.env
+.env.backup
+.phpunit.result.cache
+/storage/*.key
+/storage/pail
+/public/hot
+/public/storage
+/.idea
+/.vscode
+*.log
+.DS_Store
