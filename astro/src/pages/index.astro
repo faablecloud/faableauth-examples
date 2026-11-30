@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const user = Astro.locals.session?.user;
+---
+
+<Layout>
+  <h1>Faable Auth + Astro</h1>
+  {
+    user ? (
+      <>
+        <p>
+          Signed in as <strong>{user.name ?? user.email}</strong>
+          {user.name && user.email && <> ({user.email})</>}.
+        </p>
+        <p>
+          Open the <a href="/dashboard">dashboard</a> to see your claims and call an API with your
+          access token.
+        </p>
+      </>
+    ) : (
+      <>
+        <p>You are signed out. The session is read on the server, from an encrypted HttpOnly cookie.</p>
+        <p>
+          <a class="button" href="/auth/login">Sign in</a>
+        </p>
+      </>
+    )
+  }
+</Layout>

@@ -1,9 +1,18 @@
-node_modules
+# dependencies
+node_modules/
+
+# Expo
 .expo/
 dist/
+web-build/
+expo-env.d.ts
 
+# generated native folders (npx expo run:ios / run:android)
+/ios
+/android
 
 # Native
+.kotlin/
 *.orig.*
 *.jks
 *.p8
@@ -29,6 +38,3 @@ yarn-error.*
 
 # typescript
 *.tsbuildinfo
-
-# npm
-.npmrc

@@ -1,35 +1,47 @@
 {
-  "name": "faable-login-expo",
+  "name": "faable-auth-expo-example",
   "version": "1.0.0",
+  "private": true,
   "license": "MIT",
-  "main": "node_modules/expo/AppEntry.js",
+  "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "typecheck": "tsc --noEmit",
+    "build:web": "expo export --platform web"
   },
   "dependencies": {
-    "@expo-google-fonts/dm-sans": "^0.2.3",
-    "@faable/auth-helpers-react": "^1.0.3",
-    "@faable/auth-js": "^1.2.2",
-    "@react-native-async-storage/async-storage": "1.21.0",
-    "expo": "~50.0.19",
-    "expo-auth-session": "^5.4.0",
-    "expo-font": "~11.10.3",
-    "expo-image": "^1.10.6",
-    "expo-navigation-bar": "^2.8.1",
-    "expo-status-bar": "~1.11.1",
-    "react": "18.2.0",
-    "react-native": "0.73.6",
-    "react-native-reanimated": "~3.6.2",
-    "react-native-svg": "14.1.0",
-    "react-native-url-polyfill": "^2.0.0"
+    "@expo-google-fonts/dm-sans": "^0.4.2",
+    "@faable/auth-helpers-react": "^1.0.18",
+    "@faable/auth-js": "^3.10.0",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.1.0",
+    "expo-auth-session": "~58.0.20",
+    "expo-constants": "~58.0.16",
+    "expo-crypto": "~58.0.9",
+    "expo-font": "~58.0.12",
+    "expo-image": "~58.0.19",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.33",
+    "expo-splash-screen": "~58.0.15",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "expo-web-browser": "~58.1.0",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-reanimated": "4.7.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-svg": "15.16.0",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-web": "^0.21.4",
+    "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
-    "@babel/core": "^7.20.0",
-    "@types/react": "~18.2.45",
-    "typescript": "^5.1.3"
-  },
-  "private": true
+    "@types/react": "~19.3.0",
+    "typescript": "~6.0.3"
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "name": "faable-auth-m2m-client-credentials-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js machine-to-machine client: gets a Faable Auth access token with the OAuth 2.0 Client Credentials flow, caches it and calls a protected API",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

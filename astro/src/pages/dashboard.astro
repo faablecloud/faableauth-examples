@@ -1,0 +1,24 @@
+---
+import { actions } from "astro:actions";
+import Layout from "../layouts/Layout.astro";
+
+// src/middleware.ts already sends anonymous visitors to the login; checking
+// here too keeps the page safe if the middleware ever changes.
+const session = Astro.locals.session;
+if (!session) return Astro.redirect("/auth/login?returnTo=/dashboard");
+
+const result = Astro.getActionResult(actions.callApi);
+---
+
+<Layout title="Dashboard · Faable Auth + Astro">
+  <h1>Dashboard</h1>
+  <p>A protected page. These are the claims of your verified <code>id_token</code>:</p>
+  <pre>{JSON.stringify(session.user, null, 2)}</pre>
+
+  <h2>Call API</h2>
+  <p>Calls <code>/api/private</code> from the server with your access token.</p>
+  <form method="POST" action={actions.callApi}>
+    <button type="submit">Call API</button>
+  </form>
+  {result && <pre id="api-result">{JSON.stringify(result.error ?? result.data, null, 2)}</pre>}
+</Layout>

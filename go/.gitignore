@@ -1,0 +1,5 @@
+.env
+# Binary produced by `go build` (named after the module's last path element)
+/go
+*.test
+*.out

@@ -1,0 +1,198 @@
+# Builds every example and runs the same access-token checks against every API example,
+# using a local stand-in for a Faable Auth tenant (scripts/mock-issuer.mjs).
+# The weekly run catches examples that break when a framework ships a new release.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  javascript:
+    name: build ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - javascript-vite
+          - react-vite
+          - nextjs
+          - nextjs-server-side
+          - react-router
+          - remix
+          - astro
+          - vue-vite
+          - nuxt
+          - sveltekit
+          - angular
+          - react-native-expo
+          - mcp-server
+          - m2m-client-credentials
+    defaults:
+      run:
+        working-directory: ${{ matrix.example }}
+    # Placeholder values: some frameworks check their env vars at build time.
+    env:
+      FAABLE_AUTH_DOMAIN: example.auth.faable.link
+      FAABLE_AUTH_CLIENT_ID: ci-client-id
+      FAABLE_AUTH_SECRET: ci-only-session-secret-0123456789abcdef
+      FAABLE_AUTH_BASE_URL: http://localhost:3000
+      SESSION_SECRET: ci-only-session-secret-0123456789abcdef
+      VITE_FAABLE_AUTH_DOMAIN: example.auth.faable.link
+      VITE_FAABLE_AUTH_CLIENT_ID: ci-client-id
+      NEXT_PUBLIC_FAABLE_AUTH_DOMAIN: example.auth.faable.link
+      NEXT_PUBLIC_FAABLE_AUTH_CLIENT_ID: ci-client-id
+      NUXT_PUBLIC_FAABLE_AUTH_DOMAIN: example.auth.faable.link
+      NUXT_PUBLIC_FAABLE_AUTH_CLIENT_ID: ci-client-id
+      EXPO_PUBLIC_FAABLE_AUTH_DOMAIN: example.auth.faable.link
+      EXPO_PUBLIC_FAABLE_AUTH_CLIENT_ID: ci-client-id
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.example }}/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck --if-present
+      - run: npm run build --if-present
+      - run: npm run build:web --if-present
+
+  api:
+    name: check ${{ matrix.example }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - example: express
+            runtime: node
+            setup: npm ci && npm run build
+            start: node dist/server.js
+          - example: nestjs
+            runtime: node
+            setup: npm ci && npm run build
+            start: node dist/main.js
+          - example: hono
+            runtime: node
+            setup: npm ci && npm run build
+            start: node dist/server.js
+          - example: fastapi
+            runtime: python
+            setup: pip install -r requirements.txt
+            start: python main.py
+          - example: django
+            runtime: python
+            setup: pip install -r requirements.txt && python manage.py check
+            start: python manage.py runserver 127.0.0.1:8000 --noreload
+          - example: flask
+            runtime: python
+            setup: pip install -r requirements.txt
+            start: python app.py
+          - example: go
+            runtime: go
+            setup: go vet ./... && go test ./... && go build -o api .
+            start: ./api
+          - example: spring-boot
+            runtime: java
+            setup: ./mvnw -B -q verify
+            start: java -jar target/*.jar
+          - example: dotnet
+            runtime: dotnet
+            setup: dotnet build -c Release
+            start: dotnet run -c Release --no-build
+          - example: rails
+            runtime: ruby
+            setup: bundle install
+            start: bin/rails server -b 127.0.0.1 -p 8000
+          - example: laravel
+            runtime: php
+            setup: composer install --no-interaction --no-progress && echo "APP_KEY=base64:$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+            start: php artisan serve --host=127.0.0.1 --port=8000 --no-reload
+    env:
+      FAABLE_AUTH_DOMAIN: http://127.0.0.1:4010
+      FAABLE_AUTH_AUDIENCE: https://api.example.com
+      PORT: 8000
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - if: matrix.runtime == 'python'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - if: matrix.runtime == 'go'
+        uses: actions/setup-go@v7
+        with:
+          go-version-file: go/go.mod
+          cache-dependency-path: go/go.sum
+      - if: matrix.runtime == 'java'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      - if: matrix.runtime == 'dotnet'
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - if: matrix.runtime == 'ruby'
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          working-directory: rails
+          bundler-cache: true
+      - if: matrix.runtime == 'php'
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+
+      - name: Install and build
+        working-directory: ${{ matrix.example }}
+        run: ${{ matrix.setup }}
+
+      - name: Start the mock tenant
+        run: node scripts/mock-issuer.mjs > mock-issuer.log 2>&1 &
+
+      - name: Start the API
+        working-directory: ${{ matrix.example }}
+        run: ${{ matrix.start }} > ../api.log 2>&1 &
+
+      - name: Wait for the API
+        run: |
+          for i in $(seq 1 90); do
+            curl -sf http://127.0.0.1:8000/api/public > /dev/null && exit 0
+            sleep 2
+          done
+          echo "the API did not start"; cat api.log; exit 1
+
+      - name: Run the access-token checks
+        run: node scripts/check-api.mjs http://127.0.0.1:8000
+
+      - name: Client credentials end to end
+        if: matrix.example == 'express'
+        working-directory: m2m-client-credentials
+        env:
+          FAABLE_AUTH_CLIENT_ID: ci-m2m-client
+          FAABLE_AUTH_CLIENT_SECRET: ci-secret
+          API_URL: http://127.0.0.1:8000
+        run: npm ci && npm start
+
+      - name: Logs
+        if: failure()
+        run: cat api.log mock-issuer.log
