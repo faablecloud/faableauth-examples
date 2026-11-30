@@ -1,0 +1,29 @@
+{
+  "name": "faable-auth-solidstart",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "start": "node --env-file-if-exists=.env .output/server/index.mjs",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@faable/auth-js": "^3.10.0",
+    "@solidjs/meta": "^0.29.8",
+    "@solidjs/router": "^1.0.3",
+    "@solidjs/start": "^2.2.4",
+    "nitro": "^3.0.261103-rc",
+    "solid-js": "^1.9.20",
+    "vite": "^8.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^5.9.3"
+  }
+}

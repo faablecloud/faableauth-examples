@@ -12,7 +12,7 @@
 
 # Faable Auth examples
 
-25 runnable examples that add [Faable Auth](https://faable.com/docs/auth) to the stacks people use
+26 runnable examples that add [Faable Auth](https://faable.com/docs/auth) to the stacks people use
 today. The frontend and mobile examples sign users in with OAuth 2.0 and OpenID Connect
 (Authorization Code + PKCE). The API examples validate JWT access tokens against your tenant's
 JWKS, then authorize requests by scope. Every example is small, on the current release of its
@@ -33,6 +33,7 @@ Sign in with the hosted login, show the user, call an API with the access token,
 | [`react-router`](./react-router) | React Router 8 (ex-Remix) | Server-side session in loaders and actions | — |
 | [`remix`](./remix) | Remix 3 | Server-side session | — |
 | [`astro`](./astro) | Astro 7 | Server-side session in middleware, on-demand rendering | — |
+| [`solidstart`](./solidstart) | SolidStart 2 | Server-side session in `"use server"` functions | — |
 | [`react-vite`](./react-vite) | React 19 + Vite 8 | SPA with `@faable/auth-helpers-react` hooks | [React](https://faable.com/docs/auth/quickstart/react) |
 | [`vue-vite`](./vue-vite) | Vue 3.5 + Vite 8 | A `useAuth()` composable and Vue Router | [Vue](https://faable.com/docs/auth/quickstart/vue) |
 | [`nuxt`](./nuxt) | Nuxt 4 | A client plugin, `useAuth()` and SSR-safe rendering | [Nuxt](https://faable.com/docs/auth/quickstart/nuxt) |

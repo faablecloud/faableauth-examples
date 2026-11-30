@@ -33,6 +33,7 @@ jobs:
           - react-router
           - remix
           - astro
+          - solidstart
           - vue-vite
           - nuxt
           - sveltekit
