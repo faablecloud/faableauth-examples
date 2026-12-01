@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.14",
-    "@faable/auth-js": "^3.10.0",
+    "@faable/auth-js": "^3.11.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {

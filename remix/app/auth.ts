@@ -1,4 +1,4 @@
-import { createFaableAuth, type FaableAuthNext } from '@faable/auth-js/nextjs'
+import { createFaableAuth, type FaableAuthNext } from '@faable/auth-js/server'
 
 import { routes } from './routes.ts'
 

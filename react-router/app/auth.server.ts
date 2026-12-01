@@ -1,4 +1,4 @@
-import { createFaableAuth, type FaableAuthNext } from "@faable/auth-js/nextjs";
+import { createFaableAuth, type FaableAuthNext } from "@faable/auth-js/server";
 
 // The `./nextjs` entry of @faable/auth-js is named after Next.js, but its
 // server client only speaks Web `Request`/`Response` and cookies: the same

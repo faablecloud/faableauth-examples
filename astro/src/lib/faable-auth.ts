@@ -1,4 +1,4 @@
-import { createFaableAuth } from "@faable/auth-js/nextjs";
+import { createFaableAuth } from "@faable/auth-js/server";
 import {
   FAABLE_AUTH_AUDIENCE,
   FAABLE_AUTH_BASE_URL,
