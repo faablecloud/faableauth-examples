@@ -9,9 +9,10 @@ Expo SDK 58 · React Native 0.88 · React 19 · Expo Router · [`@faable/auth-js
 ## What it shows
 
 - Sign in through your tenant's hosted login in the system browser, with a PKCE (S256) challenge and
-  no client secret. On iOS and Android this uses `expo-auth-session`; on web, `auth.signIn()`.
-- Exchanging the authorization code at `/oauth/token` and handing the tokens to the Faable client with
-  `auth.setSession()`, which stores them in `AsyncStorage` and refreshes them.
+  no client secret, all run by the SDK: `auth.signIn({ skipBrowserRedirect: true })` builds the URL
+  (the challenge is made with `expo-crypto`), `expo-web-browser` opens it, and
+  `auth.exchangeCodeForSession()` turns the redirect into a session kept in `AsyncStorage` and refreshed
+  while the app is in the foreground.
 - An optional "Continue with Google" button that skips the hosted login and goes straight to one
   connection (`connection_id`).
 - Reading the session with `SessionContextProvider` / `useSessionContext()`, calling an API with
@@ -81,12 +82,13 @@ your computer's IP (`http://192.168.1.20:8000`), or at `http://10.0.2.2:8000` fr
 
 ## How it works
 
-- [`src/lib/sign-in.ts`](src/lib/sign-in.ts): iOS and Android. Builds the `/authorize` request with
-  PKCE, opens it with `expo-auth-session`, exchanges the code and calls `auth.setSession()`.
+- [`src/lib/sign-in.ts`](src/lib/sign-in.ts): iOS and Android. `auth.signIn({ skipBrowserRedirect: true })`
+  for the `/authorize` URL, `WebBrowser.openAuthSessionAsync()` to open it, and
+  `auth.exchangeCodeForSession(result.url)` for the session.
 - [`src/lib/sign-in.web.ts`](src/lib/sign-in.web.ts): web. `auth.signIn({ redirectTo })`; the SDK runs PKCE
   and exchanges the code on [`src/app/callback.tsx`](src/app/callback.tsx).
-- [`src/lib/auth.ts`](src/lib/auth.ts): the `createClient()` instance (with `AsyncStorage` on
-  devices), the foreground refresh hook, and the API call.
+- [`src/lib/auth.ts`](src/lib/auth.ts): the `createClient()` instance (with `AsyncStorage` and
+  `expo-crypto` on devices), the refresh started and stopped with the app state, and the API call.
 - [`src/app/index.tsx`](src/app/index.tsx): the screen. Signed out: the sign-in buttons. Signed in:
   the profile, Call API and Sign out.
 
