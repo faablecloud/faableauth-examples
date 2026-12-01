@@ -56,7 +56,7 @@ All of them are read on the server only (no `VITE_` prefix): the browser never s
 
 ## How it works
 
-Why `@faable/auth-js/nextjs` in a React Router app: despite its name, the server client of that entry only takes a Web `Request` and returns a Web `Response` (`handleLogin`, `handleCallback`, `handleLogout`, `getSession`, `getAccessToken`). Those are exactly what loaders and actions receive and return, and nothing in that path imports Next.js, so the session code is the same as in the [Next.js server-side example](../nextjs-server-side).
+Why `@faable/auth-js/server`: it is the framework-neutral name of the server client (the same module as `@faable/auth-js/nextjs`), which only takes a Web `Request` and returns a Web `Response` (`handleLogin`, `handleCallback`, `handleLogout`, `getSession`, `getAccessToken`). Those are exactly what loaders and actions receive and return, and nothing in that path imports Next.js, so the session code is the same as in the [Next.js server-side example](../nextjs-server-side).
 
 - [`app/auth.server.ts`](app/auth.server.ts): `createFaableAuth()` with this app's routes and the audience. The `.server` suffix keeps it out of the browser bundle.
 - [`app/routes/login.ts`](app/routes/login.ts), [`callback.ts`](app/routes/callback.ts), [`logout.ts`](app/routes/logout.ts): resource routes, one line each.
@@ -65,7 +65,7 @@ Why `@faable/auth-js/nextjs` in a React Router app: despite its name, the server
 
 ## Learn more
 
-- [Next.js on the server](https://faable.com/docs/auth/quickstart/nextjs-server-side): the guide for `@faable/auth-js/nextjs`, whose handlers and session this example uses
+- [Next.js on the server](https://faable.com/docs/auth/quickstart/nextjs-server-side): the guide for the server client, whose handlers and session this example uses
 - [Authorization Code with PKCE](https://faable.com/docs/auth/oauth-flows/authorization-code)
 - [RP-initiated and back-channel logout](https://faable.com/docs/auth/oidc/logout)
 - [Validate access tokens](https://faable.com/docs/auth/validate-access-tokens) in your API

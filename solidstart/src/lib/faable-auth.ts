@@ -1,6 +1,6 @@
 import "server-only";
 import { redirect } from "@solidjs/router";
-import { createFaableAuth } from "@faable/auth-js/nextjs";
+import { createFaableAuth } from "@faable/auth-js/server";
 import { getRequestEvent } from "solid-js/web";
 
 const baseUrl = () => process.env.FAABLE_AUTH_BASE_URL || "http://localhost:3000";

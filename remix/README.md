@@ -59,7 +59,7 @@ For production: `npm start`. Remix 3 runs TypeScript directly (`--import remix/n
 
 ## How it works
 
-Why `@faable/auth-js/nextjs` in a Remix app: despite its name, the server client of that entry only takes a Web `Request` and returns a Web `Response` (`handleLogin`, `handleCallback`, `handleLogout`, `getSession`, `getAccessToken`), which is what a Remix action receives and returns, and nothing in that path imports Next.js. It keeps the tokens in its own encrypted cookie, so this app does not need `remix/session`. Remix's own `remix/auth` (`createOIDCAuthProvider()`) is an alternative this example does not use.
+Why `@faable/auth-js/server`: it is the framework-neutral name of the server client (the same module as `@faable/auth-js/nextjs`), which only takes a Web `Request` and returns a Web `Response` (`handleLogin`, `handleCallback`, `handleLogout`, `getSession`, `getAccessToken`), which is what a Remix action receives and returns, and nothing in that path imports Next.js. It keeps the tokens in its own encrypted cookie, so this app does not need `remix/session`. Remix's own `remix/auth` (`createOIDCAuthProvider()`) is an alternative this example does not use.
 
 - [`app/auth.ts`](app/auth.ts): `createFaableAuth()` with this app's routes and the audience.
 - [`app/middleware.ts`](app/middleware.ts): the `faable-session` auth scheme (`getSession(request)`) behind `auth()`, and `requireAuth()` with a redirect to sign in.
@@ -68,7 +68,7 @@ Why `@faable/auth-js/nextjs` in a Remix app: despite its name, the server client
 
 ## Learn more
 
-- [Next.js on the server](https://faable.com/docs/auth/quickstart/nextjs-server-side): the guide for `@faable/auth-js/nextjs`, whose handlers and session this example uses
+- [Next.js on the server](https://faable.com/docs/auth/quickstart/nextjs-server-side): the guide for the server client, whose handlers and session this example uses
 - [Authorization Code with PKCE](https://faable.com/docs/auth/oauth-flows/authorization-code)
 - [RP-initiated and back-channel logout](https://faable.com/docs/auth/oidc/logout)
 - [Validate access tokens](https://faable.com/docs/auth/validate-access-tokens) in your API

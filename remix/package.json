@@ -11,7 +11,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@faable/auth-js": "^3.10.0",
+    "@faable/auth-js": "^3.11.0",
     "remix": "^3.3.0"
   },
   "devDependencies": {

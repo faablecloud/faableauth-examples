@@ -1,4 +1,4 @@
-import type { ServerUser } from '@faable/auth-js/nextjs'
+import type { ServerUser } from '@faable/auth-js/server'
 import type { Handle } from 'remix/component'
 import { css } from 'remix/component'
 

@@ -1,4 +1,4 @@
-import type { ServerUser } from '@faable/auth-js/nextjs'
+import type { ServerUser } from '@faable/auth-js/server'
 import { auth, requireAuth, type AuthScheme } from 'remix/middleware/auth'
 import { redirect } from 'remix/response/redirect'
 
