@@ -10,8 +10,7 @@
     "typecheck": "tsc -b"
   },
   "dependencies": {
-    "@faable/auth-helpers-react": "^1.0.18",
-    "@faable/auth-js": "^3.10.0",
+    "@faable/auth-js": "^3.15.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

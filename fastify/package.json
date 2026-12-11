@@ -1,0 +1,27 @@
+{
+  "name": "faable-auth-fastify-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fastify API that validates Faable Auth access tokens (JWT, JWKS, scopes) with @faable/auth-sdk",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@faable/auth-sdk": "^2.10.0",
+    "@fastify/cors": "^11.4.3",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

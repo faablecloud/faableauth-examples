@@ -82,6 +82,10 @@ jobs:
             runtime: node
             setup: npm ci && npm run build
             start: node dist/server.js
+          - example: fastify
+            runtime: node
+            setup: npm ci && npm run build
+            start: node dist/server.js
           - example: nestjs
             runtime: node
             setup: npm ci && npm run build

@@ -1,4 +1,4 @@
-import { useSessionContext } from "@faable/auth-helpers-react";
+import { useSessionContext } from "@faable/auth-js/react";
 import { useEffect } from "react";
 import {
   useAnimatedStyle,

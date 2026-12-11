@@ -1,4 +1,4 @@
-import { useSessionContext, useUser } from '@faable/auth-helpers-react'
+import { useSessionContext, useUser } from '@faable/auth-js/react'
 import { useState } from 'react'
 import { apiFetch } from './api.ts'
 import { auth } from './auth.ts'

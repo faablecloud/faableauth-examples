@@ -1,7 +1,7 @@
 # Faable Auth + Next.js App Router example
 
 A Next.js App Router app that signs users in with Faable Auth from the browser (Authorization Code + PKCE, no client secret) and calls an API with the access token.
-Next.js 16 · React 19 · `@faable/auth-js` 3 · `@faable/auth-helpers-react` 1
+Next.js 16 · React 19 · `@faable/auth-js` 3
 
 ## What it shows
 

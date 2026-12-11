@@ -1,4 +1,4 @@
-import { SessionContextProvider } from '@faable/auth-helpers-react'
+import { SessionContextProvider } from '@faable/auth-js/react'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'

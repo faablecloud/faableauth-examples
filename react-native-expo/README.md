@@ -3,8 +3,7 @@
 An iOS, Android and web app that signs users in with Faable Auth (OAuth 2.0 Authorization Code +
 PKCE in the system browser), keeps the session on the device, and calls an API with the access token.
 
-Expo SDK 58 · React Native 0.88 · React 19 · Expo Router · [`@faable/auth-js`](https://www.npmjs.com/package/@faable/auth-js) 3 ·
-[`@faable/auth-helpers-react`](https://www.npmjs.com/package/@faable/auth-helpers-react) 1
+Expo SDK 58 · React Native 0.88 · React 19 · Expo Router · [`@faable/auth-js`](https://www.npmjs.com/package/@faable/auth-js) 3
 
 ## What it shows
 
