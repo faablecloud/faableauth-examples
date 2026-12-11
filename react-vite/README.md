@@ -3,8 +3,7 @@
 A React single-page app that signs users in with Faable Auth (OAuth 2.0 Authorization Code + PKCE),
 reads the session with React hooks, and calls an API with the access token.
 
-React 19 · Vite 8 · TypeScript · [`@faable/auth-js`](https://www.npmjs.com/package/@faable/auth-js) 3 ·
-[`@faable/auth-helpers-react`](https://www.npmjs.com/package/@faable/auth-helpers-react) 1
+React 19 · Vite 8 · TypeScript · [`@faable/auth-js`](https://www.npmjs.com/package/@faable/auth-js) 3
 
 ## What it shows
 

@@ -1,4 +1,4 @@
-import { useSessionContext } from "@faable/auth-helpers-react";
+import { useSessionContext } from "@faable/auth-js/react";
 import { Link, Redirect } from "expo-router";
 import { ActivityIndicator, Platform, StyleSheet, View } from "react-native";
 import { CustomText } from "../components/custom-text";

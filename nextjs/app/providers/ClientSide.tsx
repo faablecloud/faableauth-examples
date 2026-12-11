@@ -1,6 +1,6 @@
 "use client";
 
-import { SessionContextProvider } from "@faable/auth-helpers-react";
+import { SessionContextProvider } from "@faable/auth-js/react";
 import { faableauth } from "@/lib/faable";
 
 // The provider needs the browser, so it lives behind a "use client" boundary.

@@ -1,4 +1,4 @@
-import { useSessionContext } from "@faable/auth-helpers-react";
+import { useSessionContext } from "@faable/auth-js/react";
 import { Image } from "expo-image";
 import { useState } from "react";
 import { Platform, Pressable, ScrollView, StyleSheet, View } from "react-native";

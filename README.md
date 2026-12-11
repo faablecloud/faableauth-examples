@@ -12,7 +12,7 @@
 
 # Faable Auth examples
 
-26 runnable examples that add [Faable Auth](https://faable.com/docs/auth) to the stacks people use
+27 runnable examples that add [Faable Auth](https://faable.com/docs/auth) to the stacks people use
 today. The frontend and mobile examples sign users in with OAuth 2.0 and OpenID Connect
 (Authorization Code + PKCE). The API examples validate JWT access tokens against your tenant's
 JWKS, then authorize requests by scope. Every example is small, on the current release of its
@@ -34,7 +34,7 @@ Sign in with the hosted login, show the user, call an API with the access token,
 | [`remix`](./remix) | Remix 3 | Server-side session | — |
 | [`astro`](./astro) | Astro 7 | Server-side session in middleware, on-demand rendering | — |
 | [`solidstart`](./solidstart) | SolidStart 2 | Server-side session in `"use server"` functions | — |
-| [`react-vite`](./react-vite) | React 19 + Vite 8 | SPA with `@faable/auth-helpers-react` hooks | [React](https://faable.com/docs/auth/quickstart/react) |
+| [`react-vite`](./react-vite) | React 19 + Vite 8 | SPA with `@faable/auth-js/react` hooks | [React](https://faable.com/docs/auth/quickstart/react) |
 | [`vue-vite`](./vue-vite) | Vue 3.5 + Vite 8 | A `useAuth()` composable and Vue Router | [Vue](https://faable.com/docs/auth/quickstart/vue) |
 | [`nuxt`](./nuxt) | Nuxt 4 | A client plugin, `useAuth()` and SSR-safe rendering | [Nuxt](https://faable.com/docs/auth/quickstart/nuxt) |
 | [`sveltekit`](./sveltekit) | SvelteKit 3 + Svelte 5 | Session as runes `$state`, static SPA build | [SvelteKit](https://faable.com/docs/auth/quickstart/sveltekit) |
@@ -61,6 +61,7 @@ the algorithm to RS256. They all expose the same three routes:
 | Example | Language | Framework | Token validation |
 | --- | --- | --- | --- |
 | [`express`](./express) | TypeScript | Express 5 | `jose` |
+| [`fastify`](./fastify) | TypeScript | Fastify 5 | `@faable/auth-sdk/fastify` |
 | [`nestjs`](./nestjs) | TypeScript | NestJS 12 | `jose` in a global guard |
 | [`hono`](./hono) | TypeScript | Hono 4 (Node, Bun, Deno, Workers) | `jose` |
 | [`fastapi`](./fastapi) | Python | FastAPI | PyJWT |
@@ -141,6 +142,7 @@ tokens to anyone who asks.
 - [Validate access tokens](https://faable.com/docs/auth/validate-access-tokens)
 - [OAuth 2.0 flows](https://faable.com/docs/auth/oauth-flows)
 - [`@faable/auth-js`](https://github.com/faablecloud/auth-js), the JavaScript SDK the frontend examples use
+- [`@faable/auth-sdk`](https://www.npmjs.com/package/@faable/auth-sdk), the SDK for backends
 
 ## Support
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useSessionContext, useUser } from "@faable/auth-helpers-react";
+import { useSessionContext, useUser } from "@faable/auth-js/react";
 import { API_URL, faableauth } from "@/lib/faable";
 
 export default function Home() {

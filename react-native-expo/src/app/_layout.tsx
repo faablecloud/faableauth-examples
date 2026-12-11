@@ -1,5 +1,5 @@
 import { DMSans_400Regular, DMSans_500Medium, useFonts } from "@expo-google-fonts/dm-sans";
-import { SessionContextProvider } from "@faable/auth-helpers-react";
+import { SessionContextProvider } from "@faable/auth-js/react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { auth } from "../lib/auth";
